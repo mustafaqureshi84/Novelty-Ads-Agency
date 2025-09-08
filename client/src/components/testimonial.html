@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Happy Clients - Testimonials</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body { overflow-x: hidden !important; }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Scoped styles for testimonial section to prevent conflicts */
+        .testimonial-section {
+            grid-column-gap: 24px;
+            grid-row-gap: 24px;
+            background-color: #e9e9e9;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-section .container-wrapper {
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 7em 4rem 5.5em;
+            display: flex;
+            position: relative;
+            background-attachment: scroll !important;
+        }
+
+        .testimonial-section .top-border {
+            border-top: 1px solid #e9ecef;
+            padding-top: 80px;
+        }
+
+        .testimonial-section .margin-bottom {
+            margin-bottom: 60px;
+        }
+
+        .testimonial-section .margin-medium {
+            margin-bottom: 40px;
+        }
+
+        .testimonial-section .max-width-large {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .testimonial-section .headline-huge {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .testimonial-section .testimonial-grid {
+            width: 100%;
+            margin: 0 auto;
+            column-width: 350px;
+            column-gap: 20px;
+            max-width: 100%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .testimonial-section .testimonial-grid > .ts-card {
+            -webkit-column-break-inside: avoid;
+            page-break-inside: avoid;
+            break-inside: avoid-column;
+            width: 100%;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .testimonial-section .ts-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid #f1f3f4;
+        }
+
+        .testimonial-section .ts-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .testimonial-section .ts-content {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .testimonial-section .ts-top-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-section .ts-imgblock {
+            flex-shrink: 0;
+        }
+
+        .testimonial-section .tc-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #f1f3f4;
+        }
+
+        .testimonial-section .ts-reviewer {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .testimonial-section .ts-reviewer-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0 0 4px 0;
+            line-height: 1.3;
+        }
+
+        .testimonial-section .ts-reviewer-desi {
+            color: #666;
+            width: auto;
+            font-family: Generalsans, sans-serif;
+            font-size: .95rem;
+            font-weight: 500;
+            line-height: 1;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .testimonial-section .ts-main-point {
+            margin-bottom: 1rem;
+            font-family: Generalsans, sans-serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            line-height: 1.2;
+            position: relative;
+            overflow: visible;
+        }
+
+        .testimonial-section .ts-review {
+            margin-bottom: 0;
+            font-family: Generalsans, sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.2;
+            position: relative;
+            overflow: visible;
+        }
+
+        .testimonial-section .link {
+            font-size: 1.1rem;
+            line-height: 1.2;
+            display: flex;
+            transition: background-color 0.2s ease;
+            background-image: linear-gradient(79deg, #d255e0, #9885ef);
+            color: #9956a9;
+            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            margin-bottom: 0;
+            font-family: Generalsans, sans-serif;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .testimonial-section .link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-image: linear-gradient(79deg, #d255e0, #9885ef);
+            color: #9956a9;
+            transition: width 0.3s ease;
+        }
+
+        .testimonial-section .link:hover::after {
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .testimonial-section {
+                padding: 60px 0;
+            }
+            
+            .testimonial-section .container-wrapper {
+                padding: 0 16px;
+            }
+            
+            .testimonial-section .top-border {
+                padding-top: 60px;
+            }
+            
+            .testimonial-section .headline-huge {
+                font-size: 2.5rem;
+            }
+            
+            .testimonial-section .testimonial-grid {
+                column-width: 100%;
+                column-count: 1;
+            }
+            
+            .testimonial-section .ts-card {
+                margin-bottom: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .testimonial-section .headline-huge {
+                font-size: 2rem;
+            }
+            
+            .testimonial-section .ts-card {
+                padding: 20px;
+            }
+            
+            .testimonial-section .tc-img {
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .testimonial-section .ts-reviewer-desi {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="testimonial-section">
+        <div class="container-wrapper top-border">
+            <div class="margin-bottom margin-medium">
+                <div class="max-width-large">
+                    <h1 class="headline-huge">Our happy clients</h1>
+                </div>
+            </div>
+            <div class="testimonial-wrapper">
+                <div class="testimonial-grid">
+                    <a href="https://www.sellestial.app/" target="_blank" class="ts-card">
+                        <div class="ts-content">
+                            <div class="ts-top-content">
+                                <div class="ts-imgblock">
+                                    <img loading="lazy" alt="Nejc Škoberne" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/6548dfbcc841f585ee16e88d_nejc-skoberne.jpeg" class="tc-img" />
+                                </div>
+                                <div class="ts-reviewer">
+                                    <h2 class="ts-reviewer-name">Nejc Škoberne</h2>
+                                    <div class="ts-reviewer-desi">Founder &amp; CEO @Sellestial 🇸🇮</div>
+                                </div>
+                            </div>
+                            <p class="ts-main-point">We needed speed and we got speed and excellence.</p>
+                            <p class="ts-review">"350Life built landing page for Sellestial in 5 days. We needed speed and we got speed and excellence. One of the best contractor teams I ever worked with. You can't be more responsive than 350life."</p>
+                        </div>
+                    </a>
+                    
+                    <div class="ts-card">
+                        <div class="ts-content">
+                            <div class="ts-top-content">
+                                <div class="ts-imgblock">
+                                    <img src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/637b776ce055f0138ed96b45_Niclas-Andersson.jpg" loading="lazy" alt="Image Niclas Andersson" class="tc-img" />
+                                </div>
+                                <div class="ts-reviewer">
+                                    <h2 class="ts-reviewer-name">Niclas Andersson</h2>
+                                    <div class="ts-reviewer-desi">CEO @Lease Matching 🇸🇪</div>
+                                </div>
+                            </div>
+                            <p class="ts-main-point">I would recommend 350life for any no-code project.</p>
+                            <p class="ts-review">"I have had the privilege of working with 350life on a no-code project for our car leasing advertising platform. We went from idea to MVP implementation in two months and that included design, UI/UX, development and implementation. What impressed the most was how committed, fast and responsive the team was. I am very proud of our platform and would recommend 350life for any no-code project."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ts-card">
+                        <div class="ts-content">
+                            <div class="ts-top-content">
+                                <div class="ts-imgblock">
+                                    <img src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/67a08c6792c4b88480cd4169_Woman%20-%20cafe%20grey%20suit%202.jpg" loading="lazy" alt="Rachelle" class="tc-img" />
+                                </div>
+                                <div class="ts-reviewer">
+                                    <h2 class="ts-reviewer-name">Rachelle Brempong</h2>
+                                    <div class="ts-reviewer-desi">Co-Founder @Bettershot 🇨🇦</div>
+                                </div>
+                            </div>
+                            <p class="ts-main-point">350Life legitimized the startup and improved UI/UX.</p>
+                            <p class="ts-review">"350Life didn't just improve our website—they legitimated our startup. Their UI/UX work was next-level, and they saw onboarding issues before we did. If you want a team that truly understands design and user experience, they're it."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ts-card">
+                        <div class="ts-content">
+                            <div class="ts-top-content">
+                                <div class="ts-imgblock">
+                                    <img src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63de2020c6567a852e2c5ad0_danny-park.webp" loading="lazy" alt="Danny Park" class="tc-img" />
+                                </div>
+                                <div class="ts-reviewer">
+                                    <h2 class="ts-reviewer-name">Danny Park</h2>
+                                    <div class="ts-reviewer-desi">CEO @Spectrum Biobank 🇺🇸</div>
+                                </div>
+                            </div>
+                            <p class="ts-main-point">Great communicators and very efficient</p>
+                            <p class="ts-review">"350life was great to work with for our non-profit's website. They were great communicators and very efficient. I would not hesitate to work with them again."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ts-card">
+                        <div class="ts-content">
+                            <div class="ts-top-content">
+                                <div class="ts-imgblock">
+                                    <img src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63de20c0dd1066380b143ff5_rok-gregoric.jpeg" loading="lazy" alt="Rok Gregoric" class="tc-img" />
+                                </div>
+                                <div class="ts-reviewer">
+                                    <h2 class="ts-reviewer-name">Rok Gregoric</h2>
+                                    <div class="ts-reviewer-desi">CTO @Closer 🇺🇸</div>
+                                </div>
+                            </div>
+                            <p class="ts-main-point">A real joy to work with!</p>
+                            <p class="ts-review">"I work with 350life and I am really happy with the relationship. They deliver what we need, are always on-time and are really flexible. A real joy to work with! I am recommending them to all my closest friends."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ts-card">
+                        <div class="ts-content">
+                            <div class="ts-top-content">
+                                <div class="ts-imgblock">
+                                    <img src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63de20f61ca2f5d3bf07b9de_jonathan-manuzak.jpeg" loading="lazy" alt="Jonathan Manuzak" class="tc-img" />
+                                </div>
+                                <div class="ts-reviewer">
+                                    <h2 class="ts-reviewer-name">Jonathan Manuzak</h2>
+                                    <div class="ts-reviewer-desi">CTO @Keep Technologies 🇺🇸</div>
+                                </div>
+                            </div>
+                            <p class="ts-main-point">Eye for clean and modern design</p>
+                            <p class="ts-review">350life is an incredible design team. They are thoughtful, strategic, and have an eye for clean and modern design. They were able to get up-to-speed on complex business processes and applications shockingly quickly. The deep understanding they were able to develop makes the experience design process much smoother and produces a high quality.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ts-card">
+                        <div class="ts-content">
+                            <div class="ts-top-content">
+                                <div class="ts-imgblock">
+                                    <img src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63905cdf538296048f0a9cf9_verena.jpeg" loading="lazy" alt="Verena Ortlieb" class="tc-img" />
+                                </div>
+                                <div class="ts-reviewer">
+                                    <h2 class="ts-reviewer-name">Verena Ortlieb</h2>
+                                    <div class="ts-reviewer-desi">Co-founder @Terrible Pets 🇺🇸</div>
+                                </div>
+                            </div>
+                            <p class="ts-main-point">Working with 350life was an absolute pleasure.</p>
+                            <p class="ts-review">"Working with 350life was an absolute pleasure. The combination of the structured and fast workflow with the incredible creativity and feel for design resulted in magnificent products. We hope to work with you again very soon."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ts-card">
+                        <div class="ts-content">
+                            <div class="ts-top-content">
+                                <div class="ts-imgblock">
+                                    <img src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/637b7afad2b3433f69970afe_micah.jpeg" loading="lazy" alt="Micah" class="tc-img" />
+                                </div>
+                                <div class="ts-reviewer">
+                                    <h2 class="ts-reviewer-name">Micah Johnson</h2>
+                                    <div class="ts-reviewer-desi">CTO @Captain 🇺🇸</div>
+                                </div>
+                            </div>
+                            <p class="ts-main-point">Moved extra fast</p>
+                            <p class="ts-review">"The whole 350life team did a great job in building our MVP - from design to launch. We moved extra fast and they helped us implement some of the custom stuff that was needed on top of our Bubble implementation."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="action-link-wrapper">
+                <a href="/happy-clients" class="link link-medium-t">View all</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

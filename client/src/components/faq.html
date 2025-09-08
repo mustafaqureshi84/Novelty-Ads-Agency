@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Section</title>
+    <style>
+        /* Reset and base styles specifically for FAQ section */
+        .faq-section * {
+            box-sizing: border-box;
+        }
+        
+        .faq-section {
+            background-color: #e9e9e9;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 0;
+            padding-bottom: 0;
+            display: flex;
+            overflow: hidden;
+        }
+        
+        /* Container styles */
+        .faq-section .container-wrapper {
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 7em 4rem 5.5em;
+            display: flex;
+            position: relative;
+        }
+        
+        .faq-section .top-border {
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .faq-section .margin-bottom {
+            margin-bottom: 60px;
+        }
+        
+        .faq-section .margin-small {
+            margin-bottom: 20px;
+        }
+        
+        .faq-section .max-width-large {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        /* Typography */
+        .faq-section .headline-huge {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #333;
+            margin: 0;
+            margin-bottom: 32px;
+        }
+        
+        .faq-section .text-size-large {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #666;
+            margin: 0;
+        }
+        
+        .faq-section .bottom-margin-32 {
+            margin-bottom: 32px;
+        }
+        
+        /* FAQ Container */
+        .faq-section .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* FAQ Item */
+        .faq-section .faq-p {
+            margin-bottom: 0;
+            border-bottom: 1px solid #e0e0e0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-section .faq-p:last-child {
+            border-bottom: none;
+        }
+        
+        /* FAQ Toggle Button */
+        .faq-section .faq {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            background: none;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-section .faq:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        .faq-section .toggle-text {
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+            flex-grow: 1;
+            padding-right: 20px;
+        }
+        
+        /* FAQ Icon */
+        .faq-section .faq-icon {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .faq-section .faq-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .faq-section .faq-p.active .faq-icon {
+            transform: rotate(45deg);
+        }
+        
+        /* FAQ Body */
+        .faq-section .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-section .faq-p.active .faq-body {
+            max-height: 500px;
+            padding-bottom: 24px;
+        }
+        
+        .faq-section .faq-body-cont {
+            padding-left: 0;
+        }
+        
+        .faq-section .faq-answer {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #666;
+            margin: 0;
+        }
+        
+        .faq-section .link {
+            color: #007bff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .faq-section .link:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        
+        .faq-section .size-18 {
+            font-size: 18px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .faq-section .headline-huge {
+                font-size: 36px;
+            }
+            
+            .faq-section .text-size-large {
+                font-size: 16px;
+            }
+            
+            .faq-section .toggle-text {
+                font-size: 16px;
+            }
+            
+            .faq-section .container-wrapper {
+                padding: 4em 2rem 2.5em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .faq-section .headline-huge {
+                font-size: 28px;
+            }
+
+            .faq-section .container-wrapper {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="faq-section">
+        <div id="faq" class="container-wrapper top-border">
+            <div class="margin-bottom margin-small">
+                <div class="max-width-large">
+                    <h2 class="headline-huge bottom-margin-32">
+                        Still not sure about no-code development?
+                    </h2>
+                    <p class="text-size-large">
+                        Let's answer some of the most common questions we get from our clients.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-p" data-faq="1">
+                    <div class="faq" role="button" tabindex="0" aria-expanded="false">
+                        <div class="toggle-text">
+                            Is no-code really good enough for me?
+                        </div>
+                        <div class="faq-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d="M12,5 C12,5 12,19 12,19"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d="M5,12 C5,12 19,12 19,12"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-body-cont">
+                            <p class="faq-answer">Yes.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-p" data-faq="2">
+                    <div class="faq" role="button" tabindex="0" aria-expanded="false">
+                        <div class="toggle-text">Wait, you can't just say yes?</div>
+                        <div class="faq-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d="M12,5 C12,5 12,19 12,19"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d="M5,12 C5,12 19,12 19,12"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-body-cont">
+                            <p class="faq-answer">
+                                Well, yeah we can. No-code is a paradigm shift that is still in the early days so it's natural you might be feeling insecure, but what no-code really does is remove the tedious and boring coding that turns people into developer memes/jokes. By removing that friction, we can focus on the important stuff, make the app look great and run smooth so that your customers get what they deserve.<br><br>Learn more about no-code in our blog post:
+                                <a href="https://www.350life.com/blog/no-code-development-a-game-changer-for-mvps-and-start-ups-in-2023" target="_blank" class="link" tabindex="0">No-Code Development: A Game-Changer For MVPs And Start-Ups In 2023</a><br>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-p" data-faq="3">
+                    <div class="faq" role="button" tabindex="0" aria-expanded="false">
+                        <div class="toggle-text">But, who is using no-code? 🤔</div>
+                        <div class="faq-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d="M12,5 C12,5 12,19 12,19"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d="M5,12 C5,12 19,12 19,12"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-body-cont">
+                            <p class="faq-answer">
+                                Companies like Lyft, DoorDash, Zendesk, Spotify and more and more. Don't worry. You're in safe hands, really.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-p" data-faq="4">
+                    <div class="faq" role="button" tabindex="0" aria-expanded="false">
+                        <div class="toggle-text">
+                            Okay, but will it be good enough for <strong>my</strong> app?
+                        </div>
+                        <div class="faq-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d="M12,5 C12,5 12,19 12,19"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d="M5,12 C5,12 19,12 19,12"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-body-cont">
+                            <p class="faq-answer">
+                                Yes.<br><br>Check out some of the most popular no-code tools and what they do:
+                                <a href="https://www.350life.com/blog/best-tools-for-no-code-development-in-2023" target="_blank" class="link" tabindex="0">Best Tools For No-Code Development In 2023</a><br>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-p" data-faq="5">
+                    <div class="faq" role="button" tabindex="0" aria-expanded="false">
+                        <div class="toggle-text">Okaaay. So how do we start?</div>
+                        <div class="faq-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d="M12,5 C12,5 12,19 12,19"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d="M5,12 C5,12 19,12 19,12"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-body-cont">
+                            <p class="faq-answer">
+                                Simply press
+                                <a href="/get-in-touch" class="link" tabindex="0">Hire us</a>
+                                or shoot us an email at
+                                <a href="mailto:hey@350life.com" class="link size-18" tabindex="0">hey@350life.com</a>. We'll take it from there and see how we can help.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-p" data-faq="6">
+                    <div class="faq" role="button" tabindex="0" aria-expanded="false">
+                        <div class="toggle-text">
+                            Hey, sorry, just one more. Is there any small print here?
+                        </div>
+                        <div class="faq-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d="M12,5 C12,5 12,19 12,19"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d="M5,12 C5,12 19,12 19,12"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-body-cont">
+                            <p class="faq-answer">
+                                Well, yes … once you go no-code, you'll discover that life really isn't that complex at all. But now we're getting too deep.
+                                <a href="/get-in-touch" class="link" tabindex="0">Just shoot us a message</a>
+                                and let's skyrocket your app. 🚀
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

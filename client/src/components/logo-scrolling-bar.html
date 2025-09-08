@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+
+  /* Section */
+  .trusted-section {
+    padding: 64px 0;
+    background-color: #e9e9e9;
+  }
+
+  .container {
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  /* Title */
+  .trusted-title {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .trusted-title .title-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    color: #6b7280; /* muted gray */
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .trusted-title .emoji {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  /* marquee container */
+  .clients-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 0 8px; /* breathing room at edges */
+    box-sizing: border-box;
+  }
+
+  /* animation keyframes */
+  @keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* track that moves (contains two identical .logo-set blocks) */
+  .logo-track {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    white-space: nowrap;
+    will-change: transform;
+    animation: scroll-left 5s linear infinite;
+  }
+
+  /* each duplicated block - treat as a non-shrinking group */
+  .logo-set {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    flex: 0 0 auto; /* do not shrink or grow */
+  }
+
+  /* images */
+  .logo-img {
+    display: block;
+    height: 64px;       /* change to make logos larger/smaller */
+    width: auto;
+    flex: 0 0 auto;     /* fixed-size flex item */
+    object-fit: contain;
+  }
+
+  /* pause on hover */
+  .clients-container:hover .logo-track {
+    animation-play-state: paused;
+  }
+
+  /* responsiveness */
+  @media (max-width: 900px) {
+    .logo-track { gap: 24px; }
+    .logo-set { gap: 24px; }
+    .logo-img { height: 54px; }
+  }
+
+  @media (max-width: 520px) {
+    .trusted-section { padding: 40px 0; }
+    .logo-track { gap: 16px; }
+    .logo-set { gap: 16px; }
+    .logo-img { height: 40px; }
+  }
+
+  /* If you want the marquee to be slower/faster, edit the 30s above */
+</style>
+</head>
+<body>
+  <section class="trusted-section" id="trusted-by">
+    <div class="container">
+      <!-- Title -->
+      <div class="trusted-title">
+        <div class="title-inner" aria-hidden="false">
+          <span class="emoji">🌍</span>
+          <span>Trusted by clients worldwide</span>
+          <span class="emoji">🌍</span>
+        </div>
+      </div>
+
+      <!-- Scrolling logos -->
+      <div class="clients-container" aria-hidden="false">
+        <div class="logo-track" role="list">
+          <!-- first set -->
+          <div class="logo-set" role="listitem">
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd60d0922aee074474b40e_Spica_Logo_350life_dark.svg" alt="Spica Logo" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd628c516f97f9c5345ebe_TerriblePets_Logo_350life_dark.png" alt="Terrible Pets Logo" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd60d04de1c5c2d8c21011_Spectrum_Logo_350life_dark.svg" alt="Spectrum Biobank Logo" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd60d037e531cc90b2972e_T2_Logo_350life_dark.svg" alt="T-2 Logo" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd60d0922aee438874b40d_TargetVideo_Logo_350life_dark.svg" alt="TargetVideo Logo" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd60d0661cb55f8a28fa99_Valu_Logo_350life_dark.svg" alt="Valú Logo" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd61d687e54a3a4047bda9_TelekomSlovenije_Logo_350life_dark.svg" alt="Telekom Slovenije Logo" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/64ace7dcb879772c5704facb_Centralka_Logo_350life_dark.svg" alt="Centralka Logo" />
+          </div>
+
+          <!-- duplicated set (identical) for seamless loop -->
+          <div class="logo-set" aria-hidden="true">
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd60d0922aee074474b40e_Spica_Logo_350life_dark.svg" alt="" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd628c516f97f9c5345ebe_TerriblePets_Logo_350life_dark.png" alt="" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd60d04de1c5c2d8c21011_Spectrum_Logo_350life_dark.svg" alt="" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd60d037e531cc90b2972e_T2_Logo_350life_dark.svg" alt="" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd60d0922aee438874b40d_TargetVideo_Logo_350life_dark.svg" alt="" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd60d0661cb55f8a28fa99_Valu_Logo_350life_dark.svg" alt="" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd61d687e54a3a4047bda9_TelekomSlovenije_Logo_350life_dark.svg" alt="" />
+            <img class="logo-img" src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/64ace7dcb879772c5704facb_Centralka_Logo_350life_dark.svg" alt="" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

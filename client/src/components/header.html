@@ -1,0 +1,136 @@
+<style>
+    .mega-menu {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+    }
+
+    .menu-item:hover .mega-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .arrow-icon {
+        transition: transform 0.3s ease;
+    }
+
+    .menu-item:hover .arrow-icon {
+        transform: rotate(180deg);
+    }
+</style>
+
+<header class="relative bg-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <!-- Left Side: Logo + Navigation -->
+            <div class="flex items-center space-x-8">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <!-- Replace src with your actual logo image -->
+                        <img src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/66717bd840e9a4641a8108bf_350life_logo.svg"
+                            alt="350life" class="h-10">
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <!-- Services with Mega Menu -->
+                    <div class="relative menu-item">
+                        <button
+                            class="flex items-center text-black hover:text-gray-700 text-sm font-medium tracking-wide transition-colors duration-200">
+                            SERVICES
+                            <svg class="ml-1 w-4 h-4 arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+
+                        <!-- Mega Menu -->
+                        <div class="p-4 mega-menu absolute top-full left-0 mt-4 bg-white rounded-2xl shadow-xl z-50"
+                            style="width: 760px;">
+                            <div class="grid grid-cols-3 gap-6">
+                                <!-- UI/UX Design -->
+                                <div class="rounded-2xl text-left">
+                                    <div
+                                        class="w-full h-32 bg-gradient-to-br from-purple-300 via-purple-400 to-blue-400 rounded-xl flex items-center justify-center mb-4">
+                                        <!-- Replace with your actual UI/UX image -->
+                                        <img src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c73a2038ad6fa75bbab_services_ui_ux.jpg"
+                                            alt="UI/UX Design" class="w-full h-full object-cover rounded-xl">
+                                    </div>
+                                    <h3 class="font-bold text-black text-sm">UI/UX</h3>
+                                    <h4 class="font-bold text-black text-sm">DESIGN</h4>
+                                </div>
+
+                                <!-- Webflow Development -->
+                                <div class="rounded-2xl text-left">
+                                    <div
+                                        class="w-full h-32 bg-gradient-to-br from-purple-300 via-purple-400 to-blue-400 rounded-xl flex items-center justify-center mb-4">
+                                        <!-- Replace with your actual Webflow image -->
+                                        <img src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/640307bc2a9eea5af994d897_services_webflow.jpg"
+                                            alt="Webflow Development" class="w-full h-full object-cover rounded-xl">
+                                    </div>
+                                    <h3 class="font-bold text-black text-sm">WEBFLOW</h3>
+                                    <h4 class="font-bold text-black text-sm">DEVELOPMENT</h4>
+                                </div>
+
+                                <!-- No-Code App Development -->
+                                <div class="rounded-2xl text-left">
+                                    <div
+                                        class="w-full h-32 bg-gradient-to-br from-purple-300 via-purple-400 to-blue-400 rounded-xl flex items-center justify-center mb-4">
+                                        <!-- Replace with your actual No-Code apps image -->
+                                        <img src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c738c2e21788c1b357d_services_no%20code.jpg"
+                                            alt="No-Code App Development" class="w-full h-full object-cover rounded-xl">
+                                    </div>
+                                    <h3 class="font-bold text-black text-sm">NO-CODE APP</h3>
+                                    <h4 class="font-bold text-black text-sm">DEVELOPMENT</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Other Menu Items -->
+                    <a href="#"
+                        class="text-black hover:text-gray-700 text-sm font-medium tracking-wide transition-colors duration-200">PORTFOLIO</a>
+                    <a href="#"
+                        class="text-black hover:text-gray-700 text-sm font-medium tracking-wide transition-colors duration-200">CASE
+                        STUDIES</a>
+                    <a href="#"
+                        class="text-black hover:text-gray-700 text-sm font-medium tracking-wide transition-colors duration-200">HAPPY
+                        CLIENTS</a>
+                </nav>
+            </div>
+
+            <!-- Right Side: CTA Button -->
+            <div class="flex items-center">
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:block">
+                    <button
+                        class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-6 py-3 rounded-xl text-sm font-medium transition-all duration-200 transform hover:scale-105">
+                        GET IN TOUCH
+                    </button>
+                </div>
+
+                <!-- Mobile: Just the CTA Button (no hamburger menu) -->
+                <div class="md:hidden">
+                    <button
+                        class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        GET IN TOUCH
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation (Hidden menu items on mobile as per reference) -->
+    <div class="hidden px-4 pb-4">
+        <div class="flex flex-col space-y-3">
+            <a href="#" class="text-black text-sm font-medium">SERVICES</a>
+            <a href="#" class="text-black text-sm font-medium">PORTFOLIO</a>
+            <a href="#" class="text-black text-sm font-medium">CASE STUDIES</a>
+            <a href="#" class="text-black text-sm font-medium">HAPPY CLIENTS</a>
+        </div>
+    </div>
+</header>

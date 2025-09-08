@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies Section</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Case Studies Specific Styles - All prefixed with cs- to avoid conflicts */
+        .cs-section-casestudies {
+            padding: 80px 0;
+            position: relative;
+            background-image: radial-gradient(circle at 50% 150%, #9885ef99 25%, #090b1300 47%);
+            background-color: #131520;
+        }
+
+        .cs-container-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .cs-container-wrapper.cs-dark {
+            background: #1a1a2e;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cs-container-wrapper.cs-gradient-radial-1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at top, rgba(66, 66, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .cs-casestudies-content-wrapper {
+            padding: 60px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cs-margin-bottom.cs-margin-medium {
+            margin-bottom: 60px;
+        }
+
+        .cs-max-width-large {
+            max-width: 800px;
+        }
+
+        .cs-headline-huge {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0;
+        }
+
+        .cs-text-white {
+            color: #ffffff;
+        }
+
+        .cs-project-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .cs-project-wrapper.cs-reverse-position:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .cs-project-preview-wrapper {
+            flex: 1;
+        }
+
+        .cs-portfolio-wrapper {
+            position: relative;
+        }
+
+        .cs-portfolio-image-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .cs-portfolio-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .cs-portfolio-image.cs-center {
+            object-fit: cover;
+        }
+
+        .cs-portfolio-image-wrapper:hover .cs-portfolio-image {
+            transform: scale(1.05);
+        }
+
+        .cs-project-more-info-wrapper {
+            flex: 1;
+            padding-left: 40px;
+        }
+
+        .cs-project-wrapper.cs-reverse-position:nth-child(even) .cs-project-more-info-wrapper {
+            padding-left: 0;
+            padding-right: 40px;
+        }
+
+        .cs-project-client-logo {
+            height: 80px;
+            width: auto;
+            margin-bottom: 30px;
+        }
+
+        .cs-project-client-logo.cs-lv-1 {
+            width: 284px;
+            height: 100px;
+        }
+
+        .cs-portfolio-heading-wrapper {
+            margin-bottom: 30px;
+        }
+
+        .cs-project-heading {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .cs-project-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .cs-work-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cs-work-badge.cs-b-1 {
+            background: rgba(66, 133, 244, 0.2);
+            color: #4285f4;
+            border: 1px solid rgba(66, 133, 244, 0.3);
+        }
+
+        .cs-work-badge.cs-b-2 {
+            background: rgba(52, 211, 153, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .cs-project-description {
+            color: #b3b3b3;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .cs-button-simple {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 28px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .cs-button-simple:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .cs-arrow-right {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0) invert(1);
+            transition: transform 0.3s ease;
+        }
+
+        .cs-button-simple:hover .cs-arrow-right {
+            transform: translateX(4px);
+        }
+
+        .cs-text-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cs-button-text {
+            transition: transform 0.3s ease;
+        }
+
+        .cs-button-text.cs-second {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: translateY(100%);
+            opacity: 0;
+        }
+
+        .cs-button-simple:hover .cs-button-text:not(.cs-second) {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+
+        .cs-button-simple:hover .cs-button-text.cs-second {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .cs-action-link-wrapper {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .cs-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .cs-link.cs-link-medium {
+            font-size: 1.1rem;
+        }
+
+        .cs-link.cs-link-white:hover {
+            color: #4285f4;
+        }
+
+        .cs-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4285f4;
+            transition: width 0.3s ease;
+        }
+
+        .cs-link:hover::after {
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .cs-casestudies-content-wrapper {
+                padding: 40px 0px;
+            }
+
+            .cs-headline-huge {
+                font-size: 2.5rem;
+            }
+
+            .cs-project-wrapper {
+                flex-direction: column !important;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .cs-project-more-info-wrapper {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+
+            .cs-project-heading {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 479px) {
+            .cs-headline-huge {
+                font-size: 2rem;
+            }
+            
+            .cs-casestudies-content-wrapper {
+                padding: 30px 0px;
+            }
+
+            .cs-project-badges {
+                justify-content: center;
+            }
+            .cs-project-wrapper{
+                border: 1px solid #fff6;
+                border-radius: 12px;
+                flex-direction: column;
+                width: 100%;
+                margin-bottom: 1rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="case-studies" class="cs-section-casestudies">
+        <div class="cs-container-wrapper cs-dark cs-gradient-radial-1">
+            <div class="cs-casestudies-content-wrapper">
+                <div class="cs-margin-bottom cs-margin-medium">
+                    <div class="cs-max-width-large">
+                        <h2 class="cs-headline-huge cs-text-white">Case studies</h2>
+                    </div>
+                </div>
+                
+                <div class="cs-project-wrapper cs-reverse-position">
+                    <div class="cs-project-preview-wrapper">
+                        <div class="cs-portfolio-wrapper">
+                            <div class="cs-portfolio-image-wrapper">
+                                <img
+                                    src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/67a08f2630f6a2dbd1a5d779_Bettershot_Preview_350life.jpg"
+                                    alt="Bettershot"
+                                    class="cs-portfolio-image cs-center"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cs-project-more-info-wrapper">
+                        <img
+                            src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/67a08fc0e6f498ee6f256869_Bettershot_Logo_white.png"
+                            alt=""
+                            class="cs-project-client-logo"
+                        />
+                        <div class="cs-portfolio-heading-wrapper">
+                            <h3 class="cs-project-heading">
+                                ​​How 350Life Helped Bettershot Level Up UI/UX &
+                                Spot Activation Issues
+                            </h3>
+                            <div class="cs-project-badges">
+                                <div class="cs-work-badge cs-b-1">Webflow dev</div>
+                                <div class="cs-work-badge cs-b-1">UI & UX DESIGN</div>
+                            </div>
+                        </div>
+                        <div class="cs-project-description">
+                            Bettershot, an AI-powered headshot generator, needed a
+                            website that looked polished, inspired trust, and
+                            converted visitors into paying users. Their existing
+                            UI/UX didn't fully legitimize the brand, and the
+                            onboarding flow had inefficiencies—but at the time,
+                            fixing it wasn't a priority.
+                        </div>
+                        <a
+                            href="/case-studies/case-study-bettershot"
+                            class="cs-button-simple"
+                        >
+                            <img
+                                src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/632e00868e38bb5728b1f369_arrow-right-black.svg"
+                                alt="arrow"
+                                class="cs-arrow-right"
+                            />
+                            <div class="cs-text-wrapper">
+                                <div class="cs-button-text">View Case Study</div>
+                                <div class="cs-button-text cs-second">
+                                    GET&nbsp;A&nbsp;QUOTE
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="cs-project-wrapper cs-reverse-position">
+                    <div class="cs-project-preview-wrapper">
+                        <div class="cs-portfolio-wrapper">
+                            <div class="cs-portfolio-image-wrapper">
+                                <img
+                                    src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/638787806f4a3bcb8b148d0a_LeaseMatching_Preview_350life.webp"
+                                    alt="Lease Matching"
+                                    class="cs-portfolio-image cs-center"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cs-project-more-info-wrapper">
+                        <img
+                            src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/637e0b9895f59f68881313f6_leasematching_Logo_350life.svg"
+                            alt="Lease Matching"
+                            class="cs-project-client-logo cs-lv-1"
+                        />
+                        <div class="cs-portfolio-heading-wrapper">
+                            <h3 class="cs-project-heading">
+                                Marketplace for selling leasing
+                            </h3>
+                            <div class="cs-project-badges">
+                                <div class="cs-work-badge cs-b-2">UX DESIGN</div>
+                                <div class="cs-work-badge cs-b-2">UI design</div>
+                                <div class="cs-work-badge cs-b-2">Architecture</div>
+                                <div class="cs-work-badge cs-b-2">Bubble development</div>
+                                <div class="cs-work-badge cs-b-2">custom code</div>
+                            </div>
+                        </div>
+                        <div class="cs-project-description">
+                            We helped our Swedish partners in designing and building
+                            their MVP app in less then two months. They were able to
+                            launch it at the car fair and get first customers on the
+                            platform in record time.
+                        </div>
+                        <a
+                            href="/case-studies/case-study-lease-matching"
+                            class="cs-button-simple"
+                        >
+                            <img
+                                src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/632e00868e38bb5728b1f369_arrow-right-black.svg"
+                                alt="arrow"
+                                class="cs-arrow-right"
+                            />
+                            <div class="cs-text-wrapper">
+                                <div class="cs-button-text">View Case Study</div>
+                                <div class="cs-button-text cs-second">
+                                    GET&nbsp;A&nbsp;QUOTE
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="cs-action-link-wrapper">
+                    <a href="/case-studies" class="cs-link cs-link-medium cs-link-white">View all</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

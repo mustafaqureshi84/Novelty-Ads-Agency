@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        .section-mvp-offer {
+            background-color: #e9e9e9;
+            overflow: hidden;
+        }
+        
+        .container-wrapper {
+            margin: 0 auto;
+            padding: 7em 4rem 5.5em;
+        }
+        
+        .top-border {
+            border-top: 1px solid #d3d2d2;
+        }
+        
+        .margin-bottom.margin-medium {
+            margin: 0 auto;
+            display: grid;
+            text-align: center;
+            justify-content: center;
+        }
+        
+        .max-width-large {
+            max-width: 800px;
+        }
+        
+        .headline-huge {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 32px;
+            line-height: 1.1;
+        }
+        
+        .bottom-margin-32 {
+            margin-bottom: 32px;
+        }
+        
+        .text-size-large {
+            font-size: 1.25rem;
+            color: #718096;
+            line-height: 1.6;
+        }
+        
+        .grid-wrapper {
+            width: 100%;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .services-grid-item {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .services-grid-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .services-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .headline-small {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        
+        .text-medium {
+            font-size: 1rem;
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .link {
+            display: inline-block;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .link-medium {
+            font-size: 1rem;
+            color: #8b5cf6;
+        }
+        
+        .link-medium:hover {
+            color: #7c3aed;
+        }
+        
+        .link-medium::after {
+            content: ' →';
+            transition: transform 0.3s ease;
+        }
+        
+        .services-grid-item:hover .link-medium::after {
+            transform: translateX(4px);
+        }
+        
+        /* Custom images for each service */
+        .ui-ux-img {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .ui-ux-img::before {
+            content: '';
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 15px;
+            position: absolute;
+            left: 30px;
+        }
+        
+        .ui-ux-img::after {
+            content: '';
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            border-radius: 50%;
+            position: absolute;
+            left: 35px;
+            z-index: 1;
+        }
+        
+        .webflow-img {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .webflow-img::before {
+            content: 'W';
+            font-size: 4rem;
+            font-weight: 900;
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nocode-img {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .headline-huge {
+                font-size: 2.5rem;
+            }
+            
+            .services-grid-item {
+                padding: 30px 20px;
+            }
+            .container-wrapper{
+                padding: 20px 16px;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="services" class="section-mvp-offer overflow-hidden">
+        <div class="container-wrapper top-border">
+            <div class="margin-bottom margin-medium">
+                <div class="max-width-large">
+                    <h2 class="headline-huge bottom-margin-32">
+                        <strong>Services</strong>
+                    </h2>
+                </div>
+                <p class="text-size-large">
+                    We can help you launch your app in 5-7 weeks.
+                </p>
+            </div>
+            <div class="grid-wrapper">
+                <div class="services-grid">
+                    <a href="/services/ui-ux-design" class="services-grid-item">
+                        <img
+                            src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c73a2038ad6fa75bbab_services_ui_ux.jpg"
+                            loading="lazy"
+                            sizes="(max-width: 479px) 100vw, (max-width: 767px) 81vw, (max-width: 981px) 82vw, 805px"
+                            srcset="
+                                https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c73a2038ad6fa75bbab_services_ui_ux-p-500.jpg 500w,
+                                https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c73a2038ad6fa75bbab_services_ui_ux-p-800.jpg 800w,
+                                https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c73a2038ad6fa75bbab_services_ui_ux.jpg       805w
+                            "
+                            alt="Services UI/UX"
+                            class="services-img"
+                        />
+                        <div class="headline-small">
+                            UI/UX<br>design
+                        </div>
+                        <div class="text-medium">
+                            Delight your customers with intuitive app design. From research to pixel-perfect screens, we do it all.
+                        </div>
+                        <div class="link link-medium">Learn more</div>
+                    </a>
+                    
+                    <a href="/services/webflow-development" class="services-grid-item">
+                        <img
+                            src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c73e1e45a91c14cb0be_services_webflow.jpg"
+                            loading="lazy"
+                            sizes="(max-width: 479px) 100vw, (max-width: 767px) 81vw, (max-width: 981px) 82vw, 805px"
+                            srcset="
+                                https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c73e1e45a91c14cb0be_services_webflow-p-500.jpg 500w,
+                                https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c73e1e45a91c14cb0be_services_webflow-p-800.jpg 800w,
+                                https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c73e1e45a91c14cb0be_services_webflow.jpg       805w
+                            "
+                            alt="Services Webflow"
+                            class="services-img"
+                        />
+                        <div class="headline-small">
+                            Webflow<br>development
+                        </div>
+                        <div class="text-medium">
+                            Beautiful looking custom websites that attract attention and are easy to maintain.
+                        </div>
+                        <div class="link link-medium">Learn more</div>
+                    </a>
+                    
+                    <a href="/services/no-code-app-development" class="services-grid-item">
+                        <img
+                            src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c738c2e21788c1b357d_services_no%20code.jpg"
+                            loading="lazy"
+                            sizes="(max-width: 479px) 100vw, (max-width: 767px) 81vw, (max-width: 981px) 82vw, 805px"
+                            srcset="
+                                https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c738c2e21788c1b357d_services_no%20code-p-500.jpg 500w,
+                                https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c738c2e21788c1b357d_services_no%20code-p-800.jpg 800w,
+                                https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63f20c738c2e21788c1b357d_services_no%20code.jpg       805w
+                            "
+                            alt="Services No code"
+                            class="services-img"
+                        />
+                        <div class="headline-small">
+                            No-code app<br>development
+                        </div>
+                        <div class="text-medium">
+                            Bring your web or mobile app to market in record time without compromising on your features.
+                        </div>
+                        <div class="link link-medium">Learn more</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

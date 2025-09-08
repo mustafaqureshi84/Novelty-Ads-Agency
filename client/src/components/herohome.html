@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  /* Basic page reset */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Hero section */
+  .hero-section {
+    position: relative;
+    min-height: 70vh;                 /* matches min-h-[70vh] */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 0;
+    background: transparent;
+  }
+
+  /* Centered container */
+  .hero-container {
+    position: relative;
+    z-index: 10;
+    max-width: 1152px;                /* approx Tailwind max-w-6xl */
+    margin: 0 auto;
+    padding: 0 16px;                  /* small horizontal padding */
+    text-align: center;
+  }
+
+  /* Heading */
+  .hero-title {
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 24px;
+    line-height: 1.03;                /* tight leading */
+    letter-spacing: -0.01em;
+    font-size: 48px;                  /* base - matches text-5xl */
+    font-family: Plus Jakarta Sans, sans-serif;
+  }
+
+  /* emphasize span (keeps same color but allows future styling) */
+  .hero-title .em {
+    color: #000;
+  }
+
+  /* Subtitle / subheading */
+  .hero-sub {
+    font-size: 18px;                  /* text-lg */
+    color: #6b7280;                   /* gray-600 */
+    margin-bottom: 48px;
+    max-width: 672px;                 /* approx Tailwind max-w-2xl */
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  /* CTA button (includes the frosted look from your original .hero-button) */
+  .cta-button {
+    background-color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #374151;
+    font-size: 14px;                  /* text-sm */
+    letter-spacing: 3px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;                         /* space-x-2 */
+    padding: 20px 32px;               /* py-5 px-8 */
+    border-radius: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, background-color .25s ease, opacity .25s ease;
+    box-shadow: none;
+    font-family: Optician sans, sans-serif;
+  }
+
+  .cta-button:hover,
+  .cta-button:focus {
+    background: rgba(255,255,255,0.95);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(16,24,40,0.08); /* subtle hover shadow like hover:shadow-lg */
+    outline: none;
+  }
+
+  .arrow-down{
+    width: 16px;
+    height: 16px;
+    margin-left: 16px;
+  }
+
+  /* Responsive typography */
+  @media (min-width: 768px) {
+    .hero-title { font-size: 60px; }  /* md:text-6xl */
+    .hero-sub   { font-size: 20px; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-title { font-size: 72px; }  /* lg:text-7xl */
+  }
+
+  /* Slightly tighter spacing on very small screens */
+  @media (max-width: 520px) {
+    .hero-section { padding: 28px 0; }
+    .hero-title { font-size: 32px; }
+    .hero-sub { font-size: 15px; margin-bottom: 28px; }
+    .cta-button { padding: 12px 20px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+  <section class="hero-section">
+    <div class="hero-container">
+      <!-- Main Heading -->
+      <h1 class="hero-title">
+        Get to market faster with<br>
+        <span class="em">no-code development</span>
+      </h1>
+
+      <!-- Subheading -->
+      <p class="hero-sub">
+        350life is your expert UI/UX design and no-code<br>
+        development agency
+      </p>
+
+      <!-- CTA Button -->
+      <div>
+        <a href="#services" class="cta-button" role="button" aria-label="Explore services">
+          <span>EXPLORE SERVICES</span>
+          <img src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63dd4f228013169ca88039ce_arrow-down-bold.svg" height="10" alt="arrow pointing down icon" class="arrow-down">
+        </a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

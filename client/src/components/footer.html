@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>350life Footer</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Scoped footer styles to prevent conflicts */
+        .footer-section {
+            background-color: #e9e9e9;
+            border-top: 1px solid #d3d2d2;
+        }
+
+        .footer-section .page-padding {
+            padding-top: 4em;
+            padding-left: 2.5rem;
+            padding-right: 2.5rem;
+        }
+
+        .footer-section .container-large {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section .padding-top.padding-xlarge {
+            padding-bottom: 0;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .footer-section .padding-bottom.padding-xxlarge {
+            padding-bottom: 4rem;
+        }
+
+        /* CTA Section */
+        .footer-section .footer-hireus-cta {
+            background-color: #dfdcdc;
+            border-radius: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4rem;
+            padding: 2rem;
+            display: flex;
+        }
+
+        .footer-section .footer-hireus-text-wrapper {
+            align-items: flex-start;
+            margin-right: 1.5rem;
+            display: flex;
+        }
+
+        .footer-section .footer-rocket-icon {
+            width: 4rem;
+            height: 4rem;
+            margin-right: 1.5rem;
+        }
+
+        .footer-section .max-width-large {
+            max-width: 600px;
+        }
+
+        .footer-section .margin-bottom.margin-tiny {
+            margin-bottom: 12px;
+        }
+
+        .footer-section .heading-small {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        .footer-section .text-medium {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #666;
+            margin: 0;
+        }
+
+        .footer-section .btn-secondary {
+            color: #715ccf;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            background-color: #fff;
+            border: 1px #e2e2e2;
+            border-radius: 12px;
+            align-items: center;
+            padding: 1.25rem 2rem;
+            font-family: Optician sans, sans-serif;
+            text-decoration: none;
+            transition: background-color .3s;
+            display: flex;
+        }
+
+        .footer-section .btn-secondary:hover {
+          background-color: #715ccf;
+          color: white;
+        }
+
+        /* Footer Main Content */
+        .footer-section .footer-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+        }
+
+        .footer-section .footer_left-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-section .footer-text-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-section .margin-bottom.margin-xsmall {
+            margin-bottom: 16px;
+        }
+
+        .footer-section .logo {
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .footer-section .navbar-logo-image {
+            height: 40px;
+            width: auto;
+        }
+
+        .footer-section .footer-social-link-wrapper {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .footer-section .footer-social-link {
+            background-color: #dfdcdc;
+            transform-style: preserve-3d;
+            border-radius: .8rem;
+            justify-content: center;
+            align-items: center;
+            width: 3rem;
+            height: 3rem;
+            margin-right: 1rem;
+            padding: .25rem;
+            transition: all .3s;
+            display: flex;
+        }
+
+        .footer-section .footer-social-link:hover {
+            opacity: 0.7;
+        }
+
+        .footer-section .footer-social-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Footer Columns */
+        .footer-section .footer_column-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+        }
+
+        .footer-section .footer-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-section .footer-column-heading {
+            margin-bottom: 1rem;
+            font-family: Plus Jakarta Sans, sans-serif;
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: black;
+        }
+
+        .footer-section .footer-link,
+        .footer-section .footer-link-wrapper {
+            color: #090b1399;
+            padding-top: .5rem;
+            padding-bottom: .5rem;
+            font-size: .9375rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color .2s;
+            display: block;
+        }
+
+        .footer-section .footer-link:hover {
+            color: #007bff;
+        }
+
+        .footer-section .footer-link-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-section .new-badge {
+            background-color: #007bff;
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 10px;
+            line-height: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .footer-section .footer-hireus-cta {
+                flex-direction: column;
+                text-align: center;
+                padding: 32px 24px;
+            }
+
+            .footer-section .footer-hireus-text-wrapper {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .footer-section .heading-small {
+                font-size: 24px;
+            }
+
+            .footer-section .footer-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-section .footer_column-layout {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .footer-section .padding-top.padding-xlarge {
+                padding-top: 40px;
+            }
+
+            .footer-section .padding-bottom.padding-xxlarge {
+                padding-bottom: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-section .footer_column-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-section .page-padding {
+                padding: 0 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="footer-section top-border">
+        <div class="page-padding">
+            <div class="container-large">
+                <div class="padding-top padding-xlarge">
+                    <div class="padding-bottom padding-xxlarge">
+                        <!-- CTA Section -->
+                        <div class="footer-hireus-cta">
+                            <div class="footer-hireus-text-wrapper">
+                                <img
+                                    src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63de43da371ddd20c805d968_rocket_icon.png"
+                                    loading="lazy"
+                                    srcset="
+                                        https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63de43da371ddd20c805d968_rocket_icon-p-500.png 500w,
+                                        https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63de43da371ddd20c805d968_rocket_icon.png       512w
+                                    "
+                                    sizes="64px"
+                                    alt="Rocket Icon"
+                                    class="footer-rocket-icon"
+                                />
+                                <div class="max-width-large">
+                                    <div class="margin-bottom margin-tiny">
+                                        <h3 class="heading-small">
+                                            Sky-rocket your app with our
+                                            best-in-class no-code app development
+                                            experts
+                                        </h3>
+                                    </div>
+                                    <p class="text-medium">
+                                        Get the design &amp; development support you
+                                        and your app deserve. Fast. Reliable.
+                                        Innovative.<br />
+                                    </p>
+                                </div>
+                            </div>
+                            <a
+                                href="/get-in-touch"
+                                class="btn-secondary button-lets-talk button-lets-talk-atf"
+                                >TALK&nbsp;TO&nbsp;US</a
+                            >
+                        </div>
+
+                        <!-- Footer Content -->
+                        <div class="footer-wrapper">
+                            <div class="footer_left-wrapper">
+                                <div class="footer-text-wrapper">
+                                    <div class="margin-bottom margin-xsmall">
+                                        <a
+                                            href="/"
+                                            aria-current="page"
+                                            class="logo"
+                                            ><img
+                                                src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/66717bd840e9a4641a8108bf_350life_logo.svg"
+                                                loading="eager"
+                                                alt="350life Logo"
+                                                class="navbar-logo-image"
+                                        /></a>
+                                    </div>
+                                    <div class="margin-bottom margin-xsmall">
+                                        <div class="text-medium">
+                                            Dream big, work bigger.
+                                        </div>
+                                    </div>
+                                    <div class="footer-social-link-wrapper">
+                                        <a
+                                            href="https://linkedin.com/company/350life/"
+                                            target="_blank"
+                                            class="footer-social-link"
+                                            ><img
+                                                src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63d94b4a19492c53484794fa_linkedin_square.png"
+                                                loading="lazy"
+                                                width="24"
+                                                alt="350life linkedin"
+                                                class="footer-social-icon" /></a
+                                        ><a
+                                            href="https://webflow.com/@350life"
+                                            target="_blank"
+                                            class="footer-social-link"
+                                            ><img
+                                                src="https://cdn.prod.website-files.com/632c0336bdb0240338a5bc32/63d94b4a19492c93c147955b_webflow.png"
+                                                loading="lazy"
+                                                width="24"
+                                                alt="350life Webflow Marketplace Site"
+                                                class="footer-social-icon"
+                                        /></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="footer_column-layout">
+                                <div class="footer-column">
+                                    <div class="footer-column-heading">
+                                        Our work
+                                    </div>
+                                    <a href="/#services" class="footer-link"
+                                        >Services</a
+                                    ><a href="/portfolio" class="footer-link"
+                                        >Portfolio</a
+                                    ><a href="/case-studies" class="footer-link"
+                                        >Case Studies</a
+                                    ><a href="/happy-clients" class="footer-link"
+                                        >Happy Clients</a
+                                    >
+                                </div>
+                                <div class="footer-column">
+                                    <div class="footer-column-heading">
+                                        Free Material 🎁
+                                    </div>
+                                    <a
+                                        href="/blog"
+                                        class="footer-link-wrapper"
+                                        ><div class="footer-link">Blog</div>
+                                        <div class="new-badge">2</div></a
+                                    ><a
+                                        href="/blog/best-tools-for-no-code-development-in-2023"
+                                        class="footer-link"
+                                        >Best no-code tools</a
+                                    ><a
+                                        href="https://webflow.com/@350life"
+                                        target="_blank"
+                                        class="footer-link-wrapper"
+                                        ><div class="footer-link">
+                                            Free resources
+                                        </div>
+                                        <div class="new-badge">4</div></a
+                                    >
+                                </div>
+                                <div class="footer-column">
+                                    <div class="footer-column-heading">Other</div>
+                                    <a href="/get-in-touch" class="footer-link"
+                                        >Contact</a
+                                    ><a href="/partners" class="footer-link"
+                                        >Partners</a
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
